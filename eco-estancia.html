@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa Eco Estancia | Aquasol San José</title>
+    <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/d7MdQ410/logo_aquasol_san_josé_(2).jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --azul-noche: #0A1F2B;
+            --verde-botella: #0F3F2F;
+            --champagne: #EAE2D6;
+            --cobre: #B9835A;
+            --blanco: #ffffff;
+            --verde-eco: #2d5016;
+            --fuente-titulo: 'Cormorant Garamond', serif;
+            --fuente-cuerpo: 'Montserrat', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--fuente-cuerpo);
+            background-color: var(--champagne);
+            color: var(--azul-noche);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--fuente-titulo);
+            color: var(--azul-noche);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--cobre);
+            color: var(--blanco);
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        
+        .btn:hover { background-color: var(--azul-noche); }
+
+        .btn-eco {
+            background-color: var(--verde-eco);
+        }
+
+        .btn-eco:hover {
+            background-color: var(--verde-botella);
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--azul-noche);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-family: var(--fuente-titulo);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--champagne);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .nav-links a {
+            color: var(--champagne);
+            margin-left: 20px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover { color: var(--cobre); }
+
+        /* HERO ECO */
+        .eco-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(45, 80, 22, 0.4), rgba(15, 63, 47, 0.6)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=2013&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--blanco);
+        }
+
+        .eco-hero h1 {
+            font-size: 3.5rem;
+            color: var(--champagne);
+            margin-bottom: 10px;
+        }
+
+        .eco-hero p {
+            font-size: 1.5rem;
+            font-style: italic;
+            font-family: var(--fuente-titulo);
+            margin-bottom: 20px;
+        }
+
+        .eco-badge {
+            background: linear-gradient(135deg, var(--verde-eco), #4a7c2c);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 1.2rem;
+        }
+
+        /* CONTENIDO */
+        .eco-content {
+            padding: 80px 0;
+        }
+
+        .intro-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .intro-section h2 {
+            font-size: 2.5rem;
+            color: var(--verde-eco);
+            margin-bottom: 20px;
+        }
+
+        .intro-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .discount-highlight {
+            background: linear-gradient(135deg, var(--verde-eco), #4a7c2c);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 50px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .discount-highlight h3 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .discount-number {
+            font-size: 5rem;
+            font-weight: bold;
+            color: var(--champagne);
+        }
+
+        /* CARDS */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .benefit-card {
+            background: var(--blanco);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--verde-eco);
+            transition: transform 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-card h3 {
+            color: var(--verde-eco);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .benefit-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        /* REQUISITOS */
+        .requirements-section {
+            background: var(--blanco);
+            padding: 50px;
+            border-radius: 10px;
+            margin: 50px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .requirements-section h2 {
+            color: var(--verde-eco);
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .requirement-list {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+            border: 2px solid var(--verde-eco);
+        }
+
+        .requirement-list h3 {
+            color: var(--verde-eco);
+            margin-bottom: 20px;
+        }
+
+        .requirement-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .requirement-list ul li {
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .requirement-list ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--verde-eco);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* SOSTENIBILIDAD */
+        .sustainability-section {
+            background: linear-gradient(135deg, #f0f4ed, #e8f3e0);
+            padding: 50px;
+            border-radius: 10px;
+            margin: 50px 0;
+        }
+
+        .sustainability-section h2 {
+            color: var(--verde-eco);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sustainability-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .sustainability-item {
+            text-align: center;
+        }
+
+        .sustainability-item .number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--verde-eco);
+            font-family: var(--fuente-titulo);
+        }
+
+        .sustainability-item p {
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* FORMULARIO */
+        .booking-form {
+            background: var(--blanco);
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin: 50px 0;
+        }
+
+        .booking-form h2 {
+            color: var(--verde-eco);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--azul-noche);
+        }
+
+        input, select, textarea {
+            padding: 12px;
+            border: 2px solid var(--verde-eco);
+            border-radius: 5px;
+            background: transparent;
+            font-family: var(--fuente-cuerpo);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--azul-noche);
+            color: var(--champagne);
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .requirements-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sustainability-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .eco-hero h1 {
+                font-size: 2rem;
+            }
+
+            .discount-number {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+    <div class="container">
+        <nav>
+            <a href="pagina web marketing.html" class="logo">
+                <img src="https://i.postimg.cc/d7MdQ410/logo_aquasol_san_josé_(2).jpg" alt="Aquasol Logo">
+                Aquasol San José
+            </a>
+            <div class="nav-links">
+                <a href="pagina web marketing.html">Inicio</a>
+                <a href="pagina web marketing.html#servicios">Bungalows</a>
+                <a href="pagina web marketing.html#tarifas">Tarifas</a>
+                <a href="pagina web marketing.html#ofertas">Ofertas</a>
+                <a href="pagina web marketing.html#contacto">Contacto</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+    <section class="eco-hero">
+        <div class="container">
+            <h1>🌿 PROGRAMA ECO ESTANCIA 🌿</h1>
+            <p>"Viaja responsable, disfruta plenamente"</p>
+            <span class="eco-badge">Compromiso Sostenible</span>
+        </div>
+    </section>
+
+    <section class="eco-content container">
+        <div class="intro-section">
+            <h2>Tu Elección Importa</h2>
+            <p>En Aquasol San José creemos que el turismo sostenible es el futuro. Por eso, premiamos a quienes comparten nuestra visión de un mundo más verde. Si llegas utilizando transporte público o vehículo eléctrico, te recompensamos con un descuento especial en tu estancia.</p>
+        </div>
+
+        <div class="discount-highlight">
+            <h3>Descuento Exclusivo</h3>
+            <div class="discount-number">10%</div>
+            <p style="font-size: 1.2rem; margin-top: 10px;">En toda tu estancia al llegar de forma sostenible</p>
+        </div>
+
+        <h2 style="text-align: center; color: var(--verde-eco); margin: 60px 0 40px;">¿Por qué Eco Estancia?</h2>
+        
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="icon">🌍</div>
+                <h3>Reduce tu Huella</h3>
+                <p>Cada viaje en transporte sostenible reduce significativamente las emisiones de CO₂. Con tu elección, contribuyes directamente a la conservación del Parque Natural de Cabo de Gata.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="icon">💚</div>
+                <h3>Apoyo Local</h3>
+                <p>Al utilizar transporte público, apoyas la economía local y fomentas el desarrollo de infraestructuras sostenibles en la región.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="icon">🔋</div>
+                <h3>Energía Limpia</h3>
+                <p>Los vehículos eléctricos funcionan con energía renovable, perfectamente alineados con nuestra filosofía de energía solar en los bungalows.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="icon">🌊</div>
+                <h3>Protege el Entorno</h3>
+                <p>El Parque Natural de Cabo de Gata es un ecosistema único. Tu elección de transporte ayuda a preservar su belleza natural para futuras generaciones.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="icon">💰</div>
+                <h3>Ahorra Dinero</h3>
+                <p>Además del 10% de descuento en tu estancia, te ahorras costes de combustible y aparcamiento.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="icon">🏆</div>
+                <h3>Sé un Pionero</h3>
+                <p>Únete a una comunidad de viajeros conscientes que lideran el cambio hacia un turismo más responsable y sostenible.</p>
+            </div>
+        </div>
+
+        <div class="requirements-section">
+            <h2>Requisitos y Condiciones</h2>
+            <div class="requirements-grid">
+                <div class="requirement-list">
+                    <h3>✓ Formas Válidas de Llegada</h3>
+                    <ul>
+                        <li>Autobús interurbano</li>
+                        <li>Vehículo eléctrico propio</li>
+                        <li>Vehículo eléctrico de alquiler</li>
+                        <li>Taxi eléctrico</li>
+                        <li>Bicicleta eléctrica</li>
+                        <li>Combinación de transporte público</li>
+                    </ul>
+                </div>
+
+                <div class="requirement-list">
+                    <h3>📋 Documentación Necesaria</h3>
+                    <ul>
+                        <li>Billete de transporte público (original o digital)</li>
+                        <li>Matrícula de vehículo eléctrico</li>
+                        <li>Documentación del vehículo de alquiler</li>
+                        <li>Reserva previa mencionando el programa</li>
+                        <li>Presentar justificante en el check-in</li>
+                        <li>Válido para toda la estancia</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; padding: 20px; background: #fff9e6; border-left: 4px solid var(--cobre); border-radius: 5px;">
+                <p><strong>⚠️ Importante:</strong> El descuento se aplica sobre el precio total de la estancia, excluyendo servicios adicionales. No acumulable con otras ofertas. Debes presentar la documentación válida al realizar el check-in.</p>
+            </div>
+        </div>
+
+        <div class="sustainability-section">
+            <h2>Nuestro Compromiso Sostenible</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto;">Aquasol San José no solo habla de sostenibilidad, la practica cada día. Conoce nuestras cifras:</p>
+            
+            <div class="sustainability-grid">
+                <div class="sustainability-item">
+                    <div class="number">100%</div>
+                    <p>Energía solar renovable en todos los bungalows</p>
+                </div>
+                <div class="sustainability-item">
+                    <div class="number">0</div>
+                    <p>Emisiones directas de CO₂ en nuestras instalaciones</p>
+                </div>
+                <div class="sustainability-item">
+                    <div class="number">80%</div>
+                    <p>Productos locales y de km 0 en nuestro restaurante</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="booking-form" id="reservar">
+            <h2>Reserva con Descuento Eco</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Completa el formulario y menciona el Programa Eco Estancia en los comentarios</p>
+            
+            <form action="#" method="post">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nombre Completo:</label>
+                        <input type="text" placeholder="Tu nombre" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" placeholder="tucorreo@ejemplo.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Teléfono:</label>
+                        <input type="tel" placeholder="+34 600 000 000" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Tipo de Bungalow:</label>
+                        <select required>
+                            <option value="">Selecciona...</option>
+                            <option value="estandar">Bungalow Estándar (350€/noche)</option>
+                            <option value="premium">Bungalow Premium (550€/noche)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Fecha de Entrada:</label>
+                        <input type="date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Fecha de Salida:</label>
+                        <input type="date" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Medio de Transporte Sostenible:</label>
+                        <select required>
+                            <option value="">Selecciona...</option>
+                            <option value="autobus">Autobús</option>
+                            <option value="vehiculo-electrico">Vehículo Eléctrico Propio</option>
+                            <option value="alquiler-electrico">Vehículo Eléctrico de Alquiler</option>
+                            <option value="taxi-electrico">Taxi Eléctrico</option>
+                            <option value="bici-electrica">Bicicleta Eléctrica</option>
+                            <option value="combinacion">Combinación Transporte Público</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>Comentarios Adicionales:</label>
+                        <textarea placeholder="Menciónanos cualquier detalle sobre tu transporte o peticiones especiales..."></textarea>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <button type="submit" class="btn btn-eco">Solicitar Reserva Eco</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div style="text-align: center; margin: 50px 0;">
+            <h3 style="color: var(--verde-eco); margin-bottom: 20px;">¿Tienes dudas sobre el programa?</h3>
+            <a href="index.html#contacto" class="btn">Contáctanos</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Aquasol San José - Todos los derechos reservados.</p>
+            <p style="margin-top: 10px;">Parque Natural Cabo de Gata, San José, Níjar</p>
+            <p style="margin-top: 15px; color: var(--cobre);">🌿 Comprometidos con un turismo sostenible 🌿</p>
+        </div>
+    </footer>
+
+</body>
+</html>
